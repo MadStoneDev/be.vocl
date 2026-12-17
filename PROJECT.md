@@ -14,7 +14,7 @@ _Last updated: 2026-09-19. This is the canonical, current description of the pro
 - **Write under your name — or a name you choose.** Pen names are a first-class idea in the product's voice. (Note: a true multi-identity system is not yet built — see [What's left](#whats-left--what-should-be-done).)
 - **You decide who sees every post.** Public-by-default with per-post audience control (`public` / `members` / `followers`), plus a **hard NSFW wall**: sensitive content never appears on the logged-out public web or as a lead/feature tile, regardless of viewer settings. Creator-set content warnings are distinct from the platform NSFW flag.
 - **Adults only (21+).** Enforced at signup with a self-attested date of birth (server-side backstop in the profile-creation trigger), and DOB gates sensitive content thereafter.
-- **No ads, no data brokers, no doomscroll algorithm.** Discovery is interest-based, not engagement-maximising. Analytics is **self-hosted (OpenPanel)** behind a neutral same-origin proxy — no third-party ad tracking, cookieless.
+- **No ads, no data brokers, no doomscroll algorithm.** Discovery is interest-based, not engagement-maximising. No third-party ad tracking.
 - **Unique but immediately usable.** New users land in a familiar single-column **Reader**; the **Front Page** broadsheet is opt-in and never forced. Mobile always renders Reader.
 - **Privacy & data rights.** Invite-only during beta; GDPR/CCPA data export and account deletion (anonymisation) are wired.
 
@@ -39,7 +39,6 @@ A newspaper visual language with two editions:
 - **Email:** React-Email templates via **Resend** (`noreply@be.vocl.app`).
 - **Payments:** Paddle (tips + paid verification), HMAC-verified webhooks. _Config-gated: needs price-IDs set to go live._
 - **Moderation:** SightEngine image scanning on upload (nudity / gore / face-age). Fails **closed in production** if unconfigured.
-- **Analytics:** self-hosted OpenPanel via a first-party proxy (`src/app/api/i/[...path]`), ad-blocker resistant, cookieless.
 - **Optional integrations:** OpenAI (voice transcription), Spotify, Unsplash, Giphy — each returns a graceful fallback when its key is absent.
 
 ### Data-model highlights
@@ -107,7 +106,6 @@ Custom domains · per-blog HTML theming · quote/link/chat post types (enum spra
 
 - **Local dev:** `npm run dev` (port 3111). `npm run typecheck` is the primary quality gate; `npm run lint` and `npm run build` also exist. (Note: on this WSL setup, `npm run dev` can fail under Turbopack on `/mnt/g`.)
 - **Deploy:** see **`DEPLOY.md`** — Coolify + Nixpacks, standalone server, the full env-var table, the four Scheduled Tasks, and the pre-invite checklist (disable open signups, seed an admin via `role = 10`, verify crons).
-- **Analytics infra:** see **`OPENPANEL-SETUP.md`** — self-hosting OpenPanel; be.vocl needs `NEXT_PUBLIC_OPENPANEL_CLIENT_ID` and `OPENPANEL_API_URL`.
 
 ---
 
@@ -116,7 +114,6 @@ Custom domains · per-blog HTML theming · quote/link/chat post types (enum spra
 **Living references (keep current):**
 - `PROJECT.md` — this file (source of truth for what/where/next).
 - `DEPLOY.md` — deploy runbook.
-- `OPENPANEL-SETUP.md` — analytics/infra runbook.
 
 **Historical (planning & audits — kept for reference, superseded by this file):**
 `ROADMAP.md`, `FEATURE-PLAN.md`, `NEXT-PHASE-PLAN.md`, `MODERATION_PLAN.md`, `GROUP-CHAT-PLAN-2026-08-26.md` (group chat since shipped), `AUDIT-AND-REDESIGN-PLAN.md`, `BEVOCL-REVAMP.md`, `READINESS-AUDIT-2026-07-09.md`, `PERF-AUDIT-2026-07-30.md`, `TODO.md`, `vocl - Testing.md` (a manual-QA checklist that can be revived as a regression template).

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Gloock, Source_Serif_4, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { QueryProvider, ThemeProvider } from "@/components/providers";
 import { Toaster } from "@/components/ui";
-import { Analytics } from "@/components/analytics/Analytics";
 import { ACCENT_BOOT_SCRIPT } from "@/lib/accent";
 import { EDITION_BOOT_SCRIPT } from "@/editions/client";
 import "./globals.css";
@@ -97,7 +96,6 @@ export default function RootLayout({
             <Toaster />
           </QueryProvider>
         </ThemeProvider>
-        <Analytics />
       </body>
     </html>
   );

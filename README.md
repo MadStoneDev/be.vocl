@@ -8,7 +8,6 @@ Built with Next.js 16 (App Router) · React 19 · TypeScript · TailwindCSS 4 ·
 
 - **[PROJECT.md](./PROJECT.md)** — what be.vocl is, the design system, architecture, current status, and what's left to do. **Start here.**
 - **[DEPLOY.md](./DEPLOY.md)** — deploy runbook (Coolify, env vars, scheduled tasks, pre-invite checklist).
-- **[OPENPANEL-SETUP.md](./OPENPANEL-SETUP.md)** — self-hosted analytics setup.
 
 Other root `.md` files are historical planning/audit docs, superseded by `PROJECT.md`.
 

@@ -53,7 +53,7 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval'", // Next.js requires unsafe-inline/eval; analytics is same-origin via /api/op
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval'", // Next.js requires unsafe-inline/eval
               "style-src 'self' 'unsafe-inline'", // For styled-jsx and inline styles
               "img-src 'self' data: blob: https: http:",
               "media-src 'self' blob: https: http:",
